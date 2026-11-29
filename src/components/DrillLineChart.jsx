@@ -21,8 +21,8 @@ export default function DrillLineChart({ data, path, onDrill, onUp, onReset }) {
             <CartesianGrid {...GRID} />
             <XAxis dataKey="label" tick={AXIS} axisLine={false} tickLine={false} />
             <YAxis tick={AXIS} axisLine={false} tickLine={false} width={84} tickFormatter={v => (v / 1e6).toFixed(0) + ' jt'} />
-            <Tooltip formatter={v => rp(v)} cursor={{ stroke: '#cbd5e1' }} />
-            <Line type="monotone" dataKey="pendapatan" name="Pendapatan" stroke="#2563eb" strokeWidth={2.5} dot={{ r: 3, fill: '#2563eb' }} activeDot={{ r: 6 }} />
+            <Tooltip formatter={v => rp(v)} cursor={{ stroke: '#c8d8e4' }} />
+            <Line type="monotone" dataKey="pendapatan" name="Pendapatan" stroke="#4e9ad9" strokeWidth={2.5} dot={{ r: 3, fill: '#4e9ad9' }} activeDot={{ r: 6 }} />
           </LineChart>
         </ResponsiveContainer>
       </div>

@@ -12,7 +12,7 @@ export default function Donut({ data, emptyText = 'Tidak ada data.' }) {
             {data.map((d, i) => <Cell key={d.name} fill={COLORS[i % COLORS.length]} />)}
           </Pie>
           <Tooltip formatter={v => rp(v)} />
-          <Legend verticalAlign="bottom" height={36} iconType="circle" wrapperStyle={{ fontSize: 13, color: '#334155' }} />
+          <Legend verticalAlign="bottom" height={36} iconType="circle" wrapperStyle={{ fontSize: 13, color: '#486984' }} />
         </PieChart>
       </ResponsiveContainer>
     </div>

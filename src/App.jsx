@@ -115,7 +115,7 @@ export default function App() {
               />
             </Panel>
             <Panel icon={Banknote} title="Pendapatan per tahun" desc="Tahun 2022 dan 2026 bersifat parsial.">
-              <BarKolom data={h.tahunan} labelKey="tahun" valueKey="pend" name="Pendapatan" color="#2563eb" fmt={rp} axisFmt={jt} />
+              <BarKolom data={h.tahunan} labelKey="tahun" valueKey="pend" name="Pendapatan" color="#4e9ad9" fmt={rp} axisFmt={jt} />
             </Panel>
             <Panel icon={Table2} title="Ringkasan per tahun" desc="Pertumbuhan hanya dihitung untuk tahun penuh.">
               <TabelTahunan rows={h.tahunan} />
@@ -133,10 +133,10 @@ export default function App() {
               <Donut data={h.segmen} emptyText="Tidak ada pelanggan pada filter ini." />
             </Panel>
             <Panel icon={CalendarDays} title="Hari tersibuk" desc="Jumlah order per hari, dari Senin sampai Minggu.">
-              <BarKolom data={h.hari} labelKey="hari" valueKey="order" name="Order" color="#0d9488" />
+              <BarKolom data={h.hari} labelKey="hari" valueKey="order" name="Order" color="#42b3b1" />
             </Panel>
             <Panel icon={Scale} title="Distribusi berat cucian" desc="Jumlah order menurut kisaran berat cucian.">
-              <BarKolom data={h.kg} labelKey="label" valueKey="order" name="Order" color="#7c3aed" />
+              <BarKolom data={h.kg} labelKey="label" valueKey="order" name="Order" color="#0b3658" />
             </Panel>
           </div>
         </section>
@@ -145,7 +145,7 @@ export default function App() {
           <SectionHead icon={Trophy} eyebrow="05" title="Pelanggan dan pengeluaran" desc="Pelanggan dengan kontribusi terbesar dan struktur belanja operasional." />
           <div className="grid">
             <Panel icon={Trophy} title="Top 10 pelanggan" desc="Sepuluh pelanggan dengan pendapatan tertinggi pada filter aktif.">
-              <HorizontalBar data={h.top} labelKey="nama" valueKey="pendapatan" color="#2563eb" tall emptyText="Tidak ada transaksi pada filter ini." />
+              <HorizontalBar data={h.top} labelKey="nama" valueKey="pendapatan" color="#4e9ad9" tall emptyText="Tidak ada transaksi pada filter ini." />
             </Panel>
             <Panel icon={Banknote} title="Pengeluaran per kategori" desc="Klik batang kategori untuk melihat rincian barang. Data hanya tersedia untuk 2025.">
               <DrillBar data={h.kategori} path={pathExp} onDrill={k => setPathExp([k])} onUp={() => setPathExp([])} onReset={() => setPathExp([])} />

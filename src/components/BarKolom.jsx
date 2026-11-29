@@ -2,7 +2,7 @@ import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGri
 import { AXIS, GRID } from './constants.js'
 
 // Bar vertikal. fmt untuk tooltip, axisFmt untuk label sumbu Y.
-export default function BarKolom({ data, labelKey, valueKey, name, color = '#2563eb', fmt = v => v, axisFmt, emptyText = 'Tidak ada data.' }) {
+export default function BarKolom({ data, labelKey, valueKey, name, color = '#4e9ad9', fmt = v => v, axisFmt, emptyText = 'Tidak ada data.' }) {
   if (!data.length) return <div className="empty">{emptyText}</div>
   return (
     <div className="chart">
@@ -11,7 +11,7 @@ export default function BarKolom({ data, labelKey, valueKey, name, color = '#256
           <CartesianGrid {...GRID} />
           <XAxis dataKey={labelKey} tick={AXIS} axisLine={false} tickLine={false} />
           <YAxis tick={AXIS} axisLine={false} tickLine={false} width={axisFmt ? 84 : 48} tickFormatter={axisFmt} />
-          <Tooltip formatter={v => fmt(v)} cursor={{ fill: '#f1f5f9' }} />
+          <Tooltip formatter={v => fmt(v)} cursor={{ fill: '#e6f1fa' }} />
           <Bar dataKey={valueKey} name={name} fill={color} radius={[6, 6, 0, 0]} maxBarSize={44} />
         </BarChart>
       </ResponsiveContainer>
