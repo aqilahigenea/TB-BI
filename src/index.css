@@ -119,10 +119,34 @@ body {
 .kpi.hero .kpi-value { font-size: 32px; letter-spacing: -0.16px; }
 .kpi-note { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
 
-/* Insight */
-.insights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.insights li { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 20px; padding: 16px 20px; font-size: 14px; line-height: 1.6; color: var(--ink-2); box-shadow: var(--shadow-md); }
-.insights li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Insight 4-langkah & Anomali */
+.insights-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.insight-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; box-shadow: var(--shadow-card); }
+.insight-card h3 { margin: 0 0 14px; font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: -0.08px; }
+.insight-steps { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.insight-steps > div { display: grid; grid-template-columns: 108px 1fr; gap: 10px; align-items: baseline; }
+.tag-step { display: inline-block; padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--soft); color: var(--ink); text-align: center; }
+.tag-step.rec { background: var(--blue); color: #ffffff; }
+.temuan-table th { cursor: default; }
+.temuan-topik { font-weight: 600; color: var(--ink); width: 190px; }
+.temuan-isi { white-space: normal !important; line-height: 1.55; }
+
+.anomaly-box { margin-top: 18px; background: linear-gradient(135deg, var(--panel) 40%, var(--soft)); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 20px; padding: 20px 22px; box-shadow: var(--shadow-card); }
+.anomaly-head { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.anomaly-head svg { color: var(--teal); }
+.anomaly-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.anomaly-item { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.anomaly-item .pill { background: var(--tint-teal); color: var(--teal); margin-bottom: 8px; }
+.anomaly-item b { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.anomaly-item p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+
+/* Rekomendasi Keputusan */
+.rec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.rec-card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 20px; padding: 20px 22px; box-shadow: var(--shadow-card); }
+.rec-badge { background: var(--soft); color: var(--blue); margin-bottom: 10px; }
+.rec-card h3 { margin: 0 0 10px; font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.09px; }
+.rec-card p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.rec-card p b { color: var(--ink); font-weight: 600; }
 
 /* Panels */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -157,7 +181,8 @@ tfoot td { padding: 12px 14px; text-align: right; font-weight: 700; background: 
 footer { margin-top: 64px; padding: 24px 0 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 960px) {
-  .grid, .insights { grid-template-columns: 1fr; }
+  .grid, .insights-grid, .anomaly-grid, .rec-grid { grid-template-columns: 1fr; }
+  .insight-steps > div { grid-template-columns: 1fr; gap: 4px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi.hero { grid-column: span 2; }
   .btn-reset { margin-left: 0; }

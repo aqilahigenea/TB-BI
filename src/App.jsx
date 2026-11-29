@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   Wallet, ShoppingBag, Scale, Calculator, Users, Banknote, TrendingUp,
   LineChart, Layers, PieChart, CalendarDays, Trophy, Table2, ShieldCheck, Activity,
+  AlertTriangle, Lightbulb,
 } from 'lucide-react'
 import { loadData } from './dataService.js'
 import referensi from './data/referensi.json'
 import {
   filterTx, kpi, deretTren, perLayanan, perHari, top10, segmenSummary, kgBins,
-  ringkasanTahun, pengeluaranDrill, pengeluaran2025, tabelDetail, insights, validasi, rp, angka,
+  ringkasanTahun, pengeluaranDrill, pengeluaran2025, tabelDetail, insights, anomalies, recommendations, validasi, rp, rpSingkat, angka,
 } from './analytics.js'
 import Hero from './components/Hero.jsx'
 import KpiCard from './components/KpiCard.jsx'
@@ -70,6 +71,8 @@ export default function App() {
       exp25,
       labaRugi: pend25 - exp25.total,
       insight: insights({ rows, semua: data.tx, tahun, svc, pel: data.pel, exp: data.exp }),
+      anomali: anomalies({ rows, semua: data.tx, tahun, exp: data.exp }),
+      rekomendasi: recommendations({ rows, semua: data.tx, svc, pel: data.pel, exp: data.exp }),
       validasi: validasi(data.tx, data.exp, data.pel, referensi),
     }
   }, [data, tahun, svc, path, pathExp])
@@ -98,8 +101,49 @@ export default function App() {
         </section>
 
         <section className="section">
-          <SectionHead icon={Layers} eyebrow="02" title="Temuan utama" desc="Kesimpulan yang dihitung ulang dari data setiap kali filter berubah." />
-          <ul className="insights">{h.insight.map((t, i) => <li key={i}>{t}</li>)}</ul>
+          <SectionHead icon={Layers} eyebrow="02" title="Temuan utama" desc="Kalimat dihitung otomatis dari data dan berubah mengikuti filter Tahun dan Layanan (setara measure DAX di Power BI)." />
+          {!h.insight.length ? (
+            <div className="empty">Tidak ada transaksi pada filter ini.</div>
+          ) : (
+            <div className="panel">
+              <div className="table-wrap static">
+                <table className="temuan-table">
+                  <thead>
+                    <tr>
+                      <th className="l">Topik</th>
+                      <th className="l">Temuan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {h.insight.map((item, i) => (
+                      <tr key={i}>
+                        <td className="l temuan-topik">{item.topik}</td>
+                        <td className="l temuan-isi">{item.temuan}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {h.anomali.length > 0 && (
+            <div className="anomaly-box">
+              <div className="anomaly-head">
+                <AlertTriangle size={18} />
+                <span>Pola, Tren &amp; Anomali Data</span>
+              </div>
+              <div className="anomaly-grid">
+                {h.anomali.map((a, i) => (
+                  <div className="anomaly-item" key={i}>
+                    <span className="pill">{a.jenis}</span>
+                    <b>{a.judul}</b>
+                    <p>{a.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         <section className="section">
@@ -115,7 +159,7 @@ export default function App() {
               />
             </Panel>
             <Panel icon={Banknote} title="Pendapatan per tahun" desc="Tahun 2022 dan 2026 bersifat parsial.">
-              <BarKolom data={h.tahunan} labelKey="tahun" valueKey="pend" name="Pendapatan" color="#4e9ad9" fmt={rp} axisFmt={jt} />
+              <BarKolom data={h.tahunan} labelKey="tahun" valueKey="pend" name="Pendapatan" color="#4e9ad9" fmt={rp} axisFmt={jt} labelFmt={rpSingkat} />
             </Panel>
             <Panel icon={Table2} title="Ringkasan per tahun" desc="Pertumbuhan hanya dihitung untuk tahun penuh.">
               <TabelTahunan rows={h.tahunan} />
@@ -157,7 +201,26 @@ export default function App() {
         </section>
 
         <section className="section">
-          <SectionHead icon={ShieldCheck} eyebrow="06" title="Pengujian data" desc="Perbandingan angka dashboard dengan hasil query SQL pada database." />
+          <SectionHead icon={Lightbulb} eyebrow="06" title="Rekomendasi keputusan" desc="Langkah praktis yang diturunkan langsung dari metrik dan pola data pada filter aktif." />
+          {!h.rekomendasi.length ? (
+            <div className="empty">Tidak ada data untuk menghasilkan rekomendasi pada filter ini.</div>
+          ) : (
+            <div className="rec-grid">
+              {h.rekomendasi.map((r, i) => (
+                <article className="rec-card" key={i}>
+                  <span className="pill rec-badge">{r.prioritas}</span>
+                  <h3>{r.judul}</h3>
+                  <p className="rec-meta"><b>Dasar data:</b> {r.dasar}</p>
+                  <p className="rec-action"><b>Tindakan:</b> {r.aksi}</p>
+                  <p className="rec-impact"><b>Dampak:</b> {r.dampak}</p>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="section">
+          <SectionHead icon={ShieldCheck} eyebrow="07" title="Pengujian data" desc="Perbandingan angka dashboard dengan hasil query SQL pada database." />
           <div className="grid">
             <Panel span icon={ShieldCheck} title="Validasi dashboard terhadap database" desc="Status Sesuai berarti angka pada dashboard sama dengan hasil query.">
               <Validasi rows={h.validasi} sumber={referensi.sumber} />
